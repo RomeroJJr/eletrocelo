@@ -4,7 +4,7 @@ Site institucional da Eletrocelo (João Pessoa/PB): manutenção industrial, aci
 
 - Página única estática (`index.html`), sem etapa de build.
 - 3D com Three.js e animações com GSAP/ScrollTrigger (via CDN).
-- Formulário de orçamento que envia a solicitação formatada para o WhatsApp (83) 98848-1540.
+- Formulário de orçamento que envia a solicitação formatada para o WhatsApp (83) 98849-1540.
 
 ## Rodar localmente
 
