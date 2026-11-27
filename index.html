@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eletrocelo Serviços Elétricos</title>
+<meta name="description" content="Eletrocelo Serviços Elétricos em João Pessoa/PB: manutenção industrial preventiva, preditiva e corretiva, chaves de partida, SoftStarter, inversores de frequência, projetos elétricos e fotovoltaicos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante, técnico, direto; indústria falando com gestor de manutenção.
+   IDEA: o painel elétrico: trilhos, barramentos, etiquetas técnicas, botões de comando com cantos chanfrados.
+   PICTURE: motor elétrico 3D centralizado como palco do hero, fotos reais de campo em grade bento.
+   COLOUR and TYPE: azul royal da marca (#0B5CB5) dominante, azul-marinho de apoio, amarelo-ouro (#F7C315) como acento; Montserrat em caixa alta com faixas-etiqueta amarelas, como nos posts.
+   LAYOUT: hero centralizado com painel de acesso rápido, bento de serviços, faixa fixada, sobre, produtos, avaliações, localização em tela cheia. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#041630);--ink:light-dark(#0c1430,#e9eefc);--mut:light-dark(#4a5577,#9aa6c8);
+--card:light-dark(#ffffff,#0a2246);--line:light-dark(#dbe1ef,#173a66);
+--blue:#0b5cb5;--blue2:#084a94;--deep:#05224a;--y:#f7c315;--cut:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.7vw,46px);font-weight:900;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,120px) max(5vw,18px)}
+.kick{display:inline-block;font:800 13.5px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#05224a!important;background:var(--y);padding:8px 12px;margin-bottom:18px}
+.tg{display:inline-block;background:var(--y);color:#0b3f86;padding:0 .18em;line-height:1.02;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1,h2{text-transform:uppercase}
+.lead{font-size:17px;color:var(--mut);max-width:60ch;margin-top:18px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* ===== Botões de comando: cantos chanfrados, bloco de seta e preenchimento em varredura ===== */
+.btn{--bg1:var(--y);--fg1:#0b0f1f;--bg2:#fff;--fg2:#0b0f1f;position:relative;isolation:isolate;display:inline-flex;align-items:stretch;min-height:56px;padding:0;border:0;cursor:pointer;text-decoration:none;font:700 15.5px/1 Montserrat,sans-serif;letter-spacing:.01em;color:var(--fg1);background:var(--bg1);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));transition:color .35s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg2);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{color:var(--fg2)}
+.btn .t{display:flex;align-items:center;gap:10px;padding:0 22px 0 24px;white-space:nowrap}
+.btn .t svg{width:19px;height:19px}
+.btn .a{position:relative;overflow:hidden;width:56px;display:grid;place-items:center;border-left:1px solid rgba(11,15,31,.18)}
+.btn .a svg{width:20px;height:20px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.btn .a svg+svg{position:absolute;transform:translateX(-40px)}
+.btn:hover .a svg:first-child{transform:translateX(40px)}
+.btn:hover .a svg+svg{transform:translateX(0)}
+.btn-o{--bg1:rgba(255,255,255,.06);--fg1:#fff;--bg2:var(--y);--fg2:#0b0f1f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.btn-o .a{border-left-color:rgba(255,255,255,.25)}
+.btn-o:hover .a{border-left-color:rgba(11,15,31,.2)}
+.btn-b{--bg1:var(--blue);--fg1:#fff;--bg2:#0b0f1f;--fg2:#fff}
+.btn-b .a{border-left-color:rgba(255,255,255,.25)}
+.btn-sm{min-height:46px;font-size:14.5px}.btn-sm .a{width:46px}.btn-sm .t{padding:0 16px 0 18px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(4,30,66,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 21px/1 Montserrat,sans-serif;letter-spacing:-.01em}
+.logo b{color:var(--y)}
+.logo svg{width:42px;height:42px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.logo span{font-weight:900;letter-spacing:.01em}
+.menu{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.menu a{color:#e3eefc;text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--y);transition:width .3s}
+.menu a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+
+/* ===== Hero centralizado ===== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(90% 70% at 50% 55%,#1a72d6 0%,#084a94 40%,#05224a 80%);color:#fff;overflow:hidden;padding:120px max(5vw,18px) 28px}
+#core{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.5) 40%,#000 62%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.5) 40%,#000 62%)}
+.hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(80% 70% at 50% 50%,#000 30%,transparent 80%)}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 38%,rgba(4,30,66,.55),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:1100px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.hero-in>*{pointer-events:auto}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:500;backdrop-filter:blur(6px);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.dot{width:8px;height:8px;border-radius:50%;background:#3dff8a;box-shadow:0 0 0 0 rgba(61,255,138,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,255,138,0)}100%{box-shadow:0 0 0 0 rgba(61,255,138,0)}}
+.hero h1{font-size:clamp(34px,6.2vw,88px);font-weight:900;letter-spacing:-.025em;margin:24px 0 0;line-height:.98;text-shadow:0 10px 40px rgba(4,30,66,.5)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 .y{color:var(--y)}
+.hero .lead{color:#d6e6fa;font-size:clamp(16px,1.5vw,19px);max-width:56ch;margin-inline:auto;text-shadow:0 2px 20px rgba(4,30,66,.8)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .cta{justify-content:center}
+/* painel de acesso rápido */
+.dock{position:relative;z-index:2;max-width:1240px;width:100%;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);background:rgba(4,30,66,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px)}
+.dock a,.dock div{display:flex;gap:14px;align-items:center;padding:20px 22px;text-decoration:none;border-right:1px solid rgba(255,255,255,.12);position:relative;transition:background .3s}
+.dock a::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.dock a:hover{background:rgba(255,255,255,.06)}.dock a:hover::after{transform:scaleX(1)}
+.dock>:last-child{border-right:0}
+.dock .di{flex:none;width:44px;height:44px;display:grid;place-items:center;background:rgba(247,195,21,.12);color:var(--y);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.dock .di svg{width:22px;height:22px}
+.dock b{display:block;font:700 16px/1.25 Montserrat,sans-serif}
+.dock small{display:block;color:#a9c3e6;font-size:13.5px;margin-top:3px}
+.dock .go{margin-left:auto;width:18px;height:18px;opacity:.5;transition:transform .3s,opacity .3s}
+.dock a:hover .go{transform:translateX(4px);opacity:1}
+.dock .rate strong{font:900 30px/1 Montserrat,sans-serif;color:var(--y)}
+
+/* Marquee */
+.marq{background:var(--y);color:#0b3f86;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:16px 0;font:800 clamp(18px,2.2vw,26px)/1 Montserrat,sans-serif}
+.marq-track{display:inline-flex;gap:44px;animation:marq 28s linear infinite;padding-left:44px}
+.marq-track span{display:inline-flex;align-items:center;gap:44px}
+.marq-track span::after{content:"";width:14px;height:14px;background:#0b3f86;clip-path:polygon(55% 0,10% 58%,45% 58%,35% 100%,90% 40%,55% 40%)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.hl{background:var(--bg);padding:36px max(5vw,18px) 0}
+.hl-row{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:14px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.hl a{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font:700 14px/1.2 Montserrat,sans-serif;color:var(--ink);min-width:92px}
+.hc{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#1a72d6,#0a3f86);color:#fff;box-shadow:0 0 0 4px var(--y),0 0 0 7px var(--bg),0 0 0 9px light-dark(#d4deef,#173a66);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.hc svg{width:34px;height:34px}
+.hl a:hover .hc{transform:translateY(-5px) rotate(-6deg);box-shadow:0 0 0 4px var(--y),0 0 0 7px var(--bg),0 0 0 9px var(--blue),0 18px 30px -12px rgba(11,92,181,.6)}
+/* Moldura de foto (fundo desenhado caso a foto não carregue) */
+.ph{position:relative;overflow:hidden;background:linear-gradient(140deg,#0b5cb5,#05224a);isolation:isolate}
+.ph::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.18) 46px 48px),repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.08) 46px 48px)}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.ph-ic{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;color:rgba(247,195,21,.55)}
+.ph-ic svg{width:min(30%,120px);height:auto;filter:drop-shadow(0 0 18px rgba(247,195,21,.45));stroke-width:1.3}
+
+/* ===== Serviços em grade bento ===== */
+.svc-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:48px}
+.svc-head .cta{margin-top:24px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.sv{grid-column:span 4;position:relative;min-height:400px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#0a2f5c;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.sv.big{grid-column:span 6;min-height:460px}
+.sv .ph{position:absolute;inset:0}
+.sv .ph img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.sv:hover .ph img{transform:scale(1.16)}
+.sv .shd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,66,.15) 0%,rgba(4,30,66,.35) 40%,rgba(4,30,66,.94) 100%);transition:background .5s}
+.sv:hover .shd{background:linear-gradient(180deg,rgba(11,92,181,.35) 0%,rgba(4,30,66,.6) 40%,rgba(4,30,66,.97) 100%)}
+.sv .top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.sv .ico{width:50px;height:50px;display:grid;place-items:center;background:var(--y);color:#0b0f1f;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.sv .ico svg{width:24px;height:24px}
+.sv .lbl{font-size:12.5px;font-weight:600;padding:6px 10px;background:rgba(4,30,66,.6);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.sv .body{position:relative;z-index:2;padding:26px}
+.sv h3{font-size:clamp(22px,2vw,28px)}
+.sv.big h3{font-size:clamp(26px,2.6vw,36px)}
+.sv .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.sv .more>div{overflow:hidden}
+.sv:hover .more,.sv:focus-visible .more{grid-template-rows:1fr}
+.sv p{color:#d3e3f8;font-size:15.5px;margin-top:10px;max-width:46ch}
+.sv .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sv .chips span{font-size:12.5px;font-weight:600;padding:5px 10px;border:1px solid rgba(247,195,21,.5);color:var(--y)}
+.sv .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-weight:600;font-size:14.5px}
+.sv .arr{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);transition:background .35s,color .35s,border-color .35s}
+.sv .arr svg{width:18px;height:18px;transition:transform .35s}
+.sv:hover .arr{background:var(--y);color:#0b0f1f;border-color:var(--y)}
+.sv:hover .arr svg{transform:rotate(-45deg)}
+.sv .edge{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--y),var(--y)) top left/0 2px no-repeat,linear-gradient(0deg,var(--y),var(--y)) bottom right/0 2px no-repeat;transition:background-size .6s cubic-bezier(.7,0,.2,1)}
+.sv:hover .edge{background-size:100% 2px,100% 2px}
+
+/* Faixa fixada */
+.hz{background:var(--deep);color:#fff;overflow:hidden;position:relative}
+.hz-in{display:flex;align-items:center;min-height:100svh;padding:90px 0}
+.hz-track{display:flex;gap:28px;padding:0 max(5vw,18px);will-change:transform}
+.hz-intro{flex:0 0 min(440px,82vw);display:flex;flex-direction:column;justify-content:center}
+.hz-intro .lead{color:#b8cdea}
+.step{flex:0 0 min(400px,80vw);overflow:hidden;position:relative;aspect-ratio:4/5;background:#0a2f5c;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.step .ph{position:absolute;inset:0}
+.step .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,66,0) 30%,rgba(4,30,66,.95) 88%)}
+.step .txt{position:absolute;left:0;right:0;bottom:0;padding:28px;z-index:2}
+.step .n{font:900 64px/1 Montserrat,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--y);margin-bottom:10px}
+.step p{color:#cfe0f7;font-size:15.5px;margin-top:8px}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.about-pic{position:relative}
+.about-pic .ph{aspect-ratio:4/5;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.about-pic .ph.sm{position:absolute;width:46%;aspect-ratio:1;right:-6%;bottom:-8%;outline:6px solid var(--bg)}
+.badge{position:absolute;left:-4%;top:8%;background:var(--y);color:#0b0f1f;padding:18px 20px;font-weight:600;font-size:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);max-width:190px;z-index:3;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.badge strong{display:block;font:900 34px/1 Montserrat,sans-serif}
+.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.checks li{display:flex;gap:14px;align-items:flex-start}
+.checks svg{flex:none;width:26px;height:26px;color:var(--blue);margin-top:1px}
+
+/* Produtos */
+.prod{background:linear-gradient(120deg,var(--blue) 0%,var(--blue2) 100%);color:#fff;position:relative;overflow:hidden}
+.prod::after{content:"";position:absolute;right:-10%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.15);box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 120px rgba(255,255,255,.02)}
+.prod-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px;align-items:center;position:relative;z-index:1}
+.prod .lead{color:#d4ddff}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plist div{display:flex;align-items:center;gap:12px;padding:16px 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:600;transition:background .3s,transform .3s}
+.plist div:hover{background:rgba(255,255,255,.16);transform:translateX(4px)}
+.plist i{width:10px;height:10px;background:var(--y);flex:none;clip-path:polygon(0 0,100% 0,100% 100%)}
+
+/* Avaliações */
+.rev-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+.score{display:flex;gap:14px;flex-wrap:wrap}
+.score div{border:1px solid var(--line);background:var(--card);padding:14px 20px}
+.score strong{font:900 30px/1 Montserrat,sans-serif}
+.score span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.stars{color:#f5b400;letter-spacing:2px;font-size:18px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{padding:30px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;position:relative;margin:0}
+.rev::before{content:"";position:absolute;top:-1px;left:-1px;width:40px;height:3px;background:var(--y)}
+.rev q{font:700 21px/1.35 Montserrat,sans-serif;quotes:"“" "”"}
+.rev .who{display:flex;align-items:center;gap:12px;margin-top:auto;font-weight:600}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700}
+.rev small{display:block;color:var(--mut);font-weight:400}
+
+/* ===== Formulário de orçamento ===== */
+.orc{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 30%,light-dark(#e8eef8,#06192f) 100%)}
+.orc-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;box-shadow:0 40px 80px -40px rgba(5,34,74,.45);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}
+.orc-side{position:relative;overflow:hidden;background:linear-gradient(160deg,#0b5cb5 0%,#084a94 55%,#05224a 100%);color:#fff;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:22px}
+.orc-side::before{content:"";position:absolute;right:-120px;bottom:-120px;width:340px;height:340px;border-radius:50%;border:2px solid rgba(247,195,21,.35);box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03)}
+.orc-side svg.mkbig{position:absolute;right:28px;bottom:28px;width:120px;height:120px;opacity:.95}
+.orc-side .lead{color:#d3e3f8;margin-top:0}
+.ben{list-style:none;margin:0;padding:0;display:grid;gap:14px;position:relative}
+.ben li{display:flex;gap:14px;align-items:flex-start;font-weight:500}
+.ben i{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--y);color:#05224a;font:900 15px/1 Montserrat,sans-serif;font-style:normal;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.ben b{display:block;font-family:Montserrat,sans-serif}
+.ben small{color:#b8cdea;font-size:14px}
+.side-ct{margin-top:auto;display:grid;gap:6px;font-size:14.5px;color:#cfe0f7;position:relative}
+.side-ct a{color:#fff;font-weight:700;text-decoration:none;font-family:Montserrat,sans-serif;font-size:18px}
+.orc-form{background:var(--card);padding:clamp(24px,4vw,48px);position:relative}
+.prog{position:absolute;left:0;right:0;top:0;height:5px;background:light-dark(#e3eaf5,#173a66)}
+.prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--y));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.f-step{font:800 13px/1 Montserrat,sans-serif;text-transform:uppercase;color:var(--blue);letter-spacing:.03em;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.f-step::after{content:"";flex:1;height:1px;background:var(--line)}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend{padding:0}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;min-height:98px;padding:14px;border:1.5px solid var(--line);background:light-dark(#f7f9fd,#0d2a52);cursor:pointer;font:700 14px/1.25 Montserrat,sans-serif;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.opt label svg{width:26px;height:26px;color:var(--blue);transition:color .25s,transform .35s}
+.opt label:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt input:checked+label{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 14px 28px -14px rgba(11,92,181,.8)}
+.opt input:checked+label svg{color:var(--y);transform:scale(1.12) rotate(-6deg)}
+.opt input:focus-visible+label{outline:3px solid var(--y);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);background:light-dark(#f7f9fd,#0d2a52)}
+.seg .opt label{min-height:52px;border:0;background:none;flex-direction:row;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13.5px}
+.seg .opt+.opt label{border-left:1.5px solid var(--line)}
+.seg .opt label:hover{transform:none;background:light-dark(#eef3fb,#123661)}
+.seg .opt input:checked+label{background:var(--y);color:#05224a;box-shadow:none}
+.seg .opt label i{width:9px;height:9px;border-radius:50%;flex:none}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl{position:relative}
+.fl.full{grid-column:1/-1}
+.fl input,.fl textarea{width:100%;font:500 16px/1.4 Inter,sans-serif;color:var(--ink);background:light-dark(#f7f9fd,#0d2a52);border:1.5px solid var(--line);padding:24px 16px 10px;outline:0;transition:border-color .25s,background .25s,box-shadow .25s;border-radius:0}
+.fl textarea{min-height:120px;resize:vertical}
+.fl label{position:absolute;left:17px;top:17px;font-size:15.5px;color:var(--mut);pointer-events:none;transition:all .2s}
+.fl input:focus,.fl textarea:focus{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 4px rgba(11,92,181,.14)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:8px;font-size:12px;font-weight:600;color:var(--blue)}
+.fl .ok{position:absolute;right:14px;top:18px;width:20px;height:20px;color:#1ea85a;opacity:0;transform:scale(.4);transition:all .3s}
+.fl.valid .ok{opacity:1;transform:scale(1)}
+.fl.bad input,.fl.bad textarea{border-color:#d93b3b}
+.err{display:none;color:#d93b3b;font-size:13px;font-weight:500;margin-top:6px}
+.fl.bad .err,.grp-bad .err{display:block}
+.count{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--mut)}
+.f-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:26px}
+.f-foot p{font-size:13.5px;color:var(--mut);max-width:34ch}
+.f-foot .btn{border:0}
+.btn.busy .t{opacity:.6}
+.sent{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:32px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:3}
+.sent.on{opacity:1;visibility:visible}
+.sent svg.chk{width:96px;height:96px}
+.sent .c1{stroke-dasharray:290;stroke-dashoffset:290}
+.sent .c2{stroke-dasharray:60;stroke-dashoffset:60}
+.sent.on .c1{animation:draw .8s .1s forwards}
+.sent.on .c2{animation:draw .5s .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sent p{color:var(--mut);max-width:42ch}
+.sent .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.linkbtn{background:none;border:0;color:var(--blue);font:700 15px Montserrat,sans-serif;cursor:pointer;text-decoration:underline;min-height:44px}
+@media(max-width:980px){.orc-grid{grid-template-columns:minmax(0,1fr);clip-path:none}.orc-side svg.mkbig{width:80px;height:80px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flds{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:minmax(0,1fr)}.seg .opt+.opt label{border-left:0;border-top:1.5px solid var(--line)}.f-foot .btn{width:100%;justify-content:space-between}}
+
+/* ===== Localização em tela cheia ===== */
+.loc{background:var(--deep);color:#fff;padding-bottom:0}
+.loc-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:40px}
+.loc-head .lead{color:#b8cdea}
+.stage,.loc-bar{margin-inline:calc(-1 * max(5vw,18px))}
+.stage{position:relative;height:clamp(620px,78vh,760px);background:#062a55;overflow:hidden}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(185deg) saturate(1.6) brightness(.95) contrast(.95)}
+.stage svg.fallback{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:62%;top:48%;transform:translate(-50%,-100%);z-index:2;pointer-events:none}
+.stage.live .pin,.stage.live svg.fallback{display:none}
+.pin .ring{position:absolute;left:50%;bottom:-10px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid var(--y);animation:ring2 2.4s infinite}
+.pin .ring+.ring{animation-delay:1.2s}
+@keyframes ring2{from{transform:scale(1);opacity:1}to{transform:scale(7);opacity:0}}
+.pin svg{width:54px;height:66px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.pin .lab{position:absolute;left:62px;top:6px;white-space:nowrap;background:var(--y);color:#0b0f1f;font:700 14px/1 Montserrat,sans-serif;padding:9px 12px}
+.panel{position:absolute;z-index:3;left:max(5vw,18px);top:50%;transform:translateY(-50%);width:min(460px,calc(100% - 36px));background:rgba(4,30,66,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.panel .ph-top{padding:24px 26px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.panel .ph-top h3{font-size:24px}
+.panel .open{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-top:10px;color:#a9c3e6}
+.panel .open i{width:8px;height:8px;border-radius:50%;background:#8796c4}
+.panel .open.on{color:#7dffb0}.panel .open.on i{background:#3dff8a;box-shadow:0 0 10px #3dff8a}
+.rows{display:grid}
+.rows>*{display:flex;gap:14px;align-items:flex-start;padding:16px 26px;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;transition:background .3s}
+.rows a:hover{background:rgba(255,255,255,.05)}
+.rows svg{flex:none;width:22px;height:22px;color:var(--y);margin-top:2px}
+.rows b{display:block;font-size:12.5px;color:#9dbbe3;font-weight:500}
+.rows span{font-weight:600;font-size:15.5px;line-height:1.45}
+.panel .acts{display:flex;flex-wrap:wrap;gap:10px;padding:20px 26px 24px}
+.panel .acts .copy{flex:1 0 100%;justify-content:center}
+.copy{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;min-height:46px;padding:0 16px;font:600 14.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .3s,border-color .3s}
+.copy:hover{background:rgba(255,255,255,.08);border-color:var(--y)}
+.copy svg{width:17px;height:17px}
+.copy.ok{border-color:#3dff8a;color:#7dffb0}
+.loc-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#031a38;border-top:1px solid rgba(255,255,255,.08)}
+.loc-bar>*{padding:22px max(2.5vw,18px);border-right:1px solid rgba(255,255,255,.08);display:flex;gap:14px;align-items:center;text-decoration:none}
+.loc-bar>:last-child{border-right:0}
+.loc-bar svg{width:22px;height:22px;color:var(--y);flex:none}
+.loc-bar b{display:block;font-size:12.5px;color:#8fa9cc;font-weight:500}
+.loc-bar span{font-weight:700;font-family:Montserrat,sans-serif;font-size:17px}
+
+footer{background:#031a38;color:#8fa9cc;padding:30px max(5vw,18px);font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.credit{font-size:13px;color:#6f8bb3}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:62px;height:62px;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);text-decoration:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.fab svg{width:26px;height:26px}
+
+.rv{opacity:0;transform:translateY(40px)}
+.reduced .rv{opacity:1;transform:none}
+.reduced .hz-track{overflow-x:auto;scroll-snap-type:x mandatory}.reduced .step{scroll-snap-align:start}
+
+@media(max-width:1080px){.dock{grid-template-columns:repeat(2,minmax(0,1fr))}.dock>*:nth-child(2){border-right:0}.dock>*:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:980px){
+ .svc-head,.about,.prod-grid,.loc-head{grid-template-columns:minmax(0,1fr)}
+ .sv,.sv.big{grid-column:span 6}
+ .revs{grid-template-columns:minmax(0,1fr)}
+ .menu,.nav>.btn{display:none}
+ .burger{display:grid;place-items:center}
+ .nav.open .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(4,30,66,.97);padding:18px max(5vw,18px) 26px;gap:6px}
+ .nav.open .menu a{display:block;padding:12px 0;font-size:18px}
+ .about-pic{max-width:520px}
+ .stage{height:auto;display:flex;flex-direction:column}
+ .stage .map-area{position:relative;height:380px}
+ .panel{position:relative;left:auto;top:auto;transform:none;width:100%;clip-path:none;border-left:0;border-right:0}
+ .pin{left:50%;top:55%}
+ .loc-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.loc-bar>*{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+@media(min-width:981px){.stage .map-area{position:absolute;inset:0}}
+@media(max-width:759px){.hz-track{flex-direction:column}.hz-in{min-height:0}}
+@media(max-width:700px){
+ .sv,.sv.big{grid-column:span 12;min-height:380px}
+ .sv .more{grid-template-rows:1fr}
+ .dock{grid-template-columns:minmax(0,1fr)}.dock>*{border-right:0!important;border-bottom:1px solid rgba(255,255,255,.12)}.dock>:last-child{border-bottom:0}
+ .plist{grid-template-columns:minmax(0,1fr)}
+ .badge{left:8px;top:8px}
+ .about-pic .ph.sm{right:0}
+ .hero .cta .btn{width:100%;justify-content:space-between}
+ .pin .lab{display:none}
+}
+@media(hover:none){.sv .more{grid-template-rows:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#0a2f6b"/><circle cx="32" cy="32" r="27" fill="none" stroke="#f7c315" stroke-width="4"/><circle cx="32" cy="32" r="23.5" fill="#fff"/>
+<circle cx="32" cy="32" r="11.5" fill="#0b5cb5"/><path d="M24 28c3-2 5 1 8-1s4-3 7-1M23.5 35c3 1 4-1 7 0s5 2 8 0M30 21c-2 4 2 6 0 10s1 7 1 12" fill="none" stroke="#8cc4f5" stroke-width="1.6" stroke-linecap="round"/>
+<g fill="none" stroke="#0b5cb5" stroke-width="2"><ellipse cx="32" cy="32" rx="20" ry="7" transform="rotate(-38 32 32)"/><ellipse cx="32" cy="32" rx="20" ry="7" transform="rotate(38 32 32)"/><ellipse cx="32" cy="32" rx="20" ry="6" transform="rotate(90 32 32)" stroke="#f7c315"/></g>
+<circle cx="47.8" cy="19.7" r="2.6" fill="#f7c315"/><circle cx="16.2" cy="19.7" r="2.6" fill="#0b5cb5"/><circle cx="32" cy="12.3" r="2.4" fill="#0b5cb5"/></symbol></svg>
+
+<nav class="nav" id="nav" aria-label="Principal">
+ <a class="logo" href="#inicio" aria-label="Eletrocelo, início">
+  <svg aria-hidden="true"><use href="#mk"/></svg>
+  <span>ELETRO<b>CELO</b></span>
+ </a>
+ <ul class="menu" id="menu">
+  <li><a href="#servicos">Serviços</a></li>
+  <li><a href="#sobre">Sobre</a></li>
+  <li><a href="#produtos">Produtos</a></li>
+  <li><a href="#avaliacoes">Avaliações</a></li>
+  <li><a href="#orcamento">Orçamento</a></li>
+  <li><a href="#contato">Localização</a></li>
+ </ul>
+ <a class="btn btn-sm" data-ic="wa" href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+ <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</nav>
+
+<header class="hero" id="inicio">
+ <div class="grid-bg"></div>
+ <canvas id="core" aria-hidden="true"></canvas>
+ <div class="shade"></div>
+ <div class="hero-in">
+  <span class="tag hi"><i class="dot"></i>Serviços elétricos industriais em João Pessoa, PB</span>
+  <h1><span class="ln"><span>Energia que mantém</span></span><span class="ln"><span>a sua <span class="tg">indústria</span> rodando.</span></span></h1>
+  <p class="lead hi">Manutenção preventiva, preditiva e corretiva, chaves de partida, SoftStarter, inversores de frequência e projetos elétricos e fotovoltaicos, com uma equipe técnica de verdade.</p>
+  <div class="cta hi">
+   <a class="btn" data-ic="wa" href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+   <a class="btn btn-o" data-ic="phone" href="tel:+558336030176">(83) 3603-0176</a>
+  </div>
+ </div>
+ <div class="dock hi">
+  <a href="#servicos"><span class="di" data-i="shield"></span><span><b>Manutenção industrial</b><small>Preventiva, preditiva e corretiva</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#servicos"><span class="di" data-i="gauge"></span><span><b>Acionamentos</b><small>Partidas, SoftStarter e inversores</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#servicos"><span class="di" data-i="solda"></span><span><b>Assistência técnica</b><small>Máquinas de solda e eletrônicos</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="rate"><strong>4,7</strong><span><b>★★★★★</b><small>Nota no Google</small></span></div>
+ </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="marq-track" id="marq"></div></div>
+
+<nav class="hl" aria-label="Atalhos">
+ <div class="hl-row">
+  <a href="#servicos"><span class="hc" data-i="wrench"></span>Consertos</a>
+  <a href="#produtos"><span class="hc" data-i="box"></span>Entregas</a>
+  <a href="#servicos"><span class="hc" data-i="solda"></span>Soldagem</a>
+  <a href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span class="hc" data-i="wa"></span>Contato</a>
+  <a href="#contato"><span class="hc" data-i="pin"></span>Localização</a>
+  <a href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span class="hc" data-i="doc"></span>Orçamentos</a>
+  <a href="#produtos"><span class="hc" data-i="gear"></span>Peças</a>
+ </div>
+</nav>
+
+<section class="band" id="servicos">
+ <div class="wrap">
+  <div class="svc-head">
+   <div><span class="kick rv">O que fazemos</span><h2 class="rv">Soluções elétricas completas, do <span class="tg">quadro</span> ao <span class="tg">motor</span>.</h2></div>
+   <div><p class="lead rv">Atuamos nas mais diversas máquinas e equipamentos industriais, com equipe técnica preparada para prevenir paradas, corrigir falhas e modernizar o acionamento da sua planta.</p>
+   <div class="cta rv"><a class="btn btn-b" data-ic="wa" href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar visita técnica</a></div></div>
+  </div>
+  <div class="bento" id="svc"></div>
+ </div>
+</section>
+
+<section class="hz" id="processo">
+ <div class="hz-in">
+  <div class="hz-track" id="hz">
+   <div class="hz-intro">
+    <span class="kick" style="color:var(--y)">Como trabalhamos</span>
+    <h2>Do diagnóstico à <span class="tg">energia estável</span>.</h2>
+    <p class="lead">Um processo claro para que a sua produção pare o mínimo possível e volte a operar com segurança.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="sobre">
+ <div class="wrap about">
+  <div class="about-pic rv">
+   <div class="ph"><span class="ph-ic" data-i="bolt"></span><img data-img="photo-1621905251189-08b45d6a269e" data-w="900" alt="Técnico com capacete em obra elétrica"></div>
+   <div class="ph sm"><span class="ph-ic" data-i="bolt"></span><img data-img="photo-1566417110090-6b15a06ec800" data-w="600" alt="Disjuntores e cabos em painel elétrico"></div>
+   <div class="badge"><strong>4,7 ★</strong>avaliação de clientes no Google</div>
+  </div>
+  <div>
+   <span class="kick rv">Sobre a Eletrocelo</span>
+   <h2 class="rv">Mão de obra técnica que a indústria paraibana confia.</h2>
+   <p class="lead rv">A Eletrocelo Serviços Elétricos oferece manutenção preventiva, preditiva e corretiva nas mais diversas máquinas e equipamentos industriais. Realizamos montagem e instalação de chaves de partida eletromecânicas e eletrônicas, além de projetos, instalações e manutenção de sistemas elétricos e fotovoltaicos.</p>
+   <ul class="checks">
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Atendimento que resolve.</b> Entendemos a necessidade de cada cliente antes de propor a solução.</span></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Assistência técnica de bancada.</b> Conserto de máquinas de solda e reparos em eletrônicos industriais.</span></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Serviço e produto no mesmo lugar.</b> Fornecemos material elétrico industrial e básico para a sua obra ou manutenção.</span></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Sede própria em João Pessoa.</b> No Costa e Silva, perto de quem produz.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band prod" id="produtos">
+ <div class="wrap prod-grid">
+  <div>
+   <span class="kick rv" style="color:var(--y)">Venda de produtos</span>
+   <h2 class="rv">Peças, componentes e <span class="tg">material elétrico</span>.</h2>
+   <p class="lead rv">Além dos serviços, fornecemos os mais variados produtos elétricos das linhas industrial e básica, e buscamos peças e componentes sob consulta, com entrega combinada.</p>
+   <div class="cta rv"><a class="btn" data-ic="wa" href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Consultar peça ou orçamento</a></div>
+  </div>
+  <div class="plist" id="plist"></div>
+ </div>
+</section>
+
+<section class="band" id="avaliacoes">
+ <div class="wrap">
+  <div class="rev-top">
+   <div><span class="kick rv">Avaliações</span><h2 class="rv">Quem contrata, <span class="tg">recomenda</span>.</h2></div>
+   <div class="score rv">
+    <div><strong>4,7</strong> <span class="stars">★★★★★</span><span>Avaliações no Google</span></div>
+    <div><strong>5/5</strong> <span class="stars">★★★★★</span><span>Facebook · 13 votos</span></div>
+   </div>
+  </div>
+  <div class="revs" id="revs"></div>
+ </div>
+</section>
+
+<section class="band orc" id="orcamento">
+ <div class="wrap">
+  <div class="orc-grid rv">
+   <aside class="orc-side">
+    <div><span class="kick">Orçamento rápido</span>
+    <h2>Conte o que <span class="tg">precisa</span>. A gente resolve.</h2></div>
+    <p class="lead">Preencha em menos de um minuto. Sua solicitação chega direto no WhatsApp da equipe técnica, já organizada.</p>
+    <ul class="ben">
+     <li><i>1</i><span><b>Escolha o serviço</b><small>Manutenção, acionamentos, solda, eletrônicos, peças ou projetos.</small></span></li>
+     <li><i>2</i><span><b>Diga a urgência</b><small>Parada de produção tem prioridade.</small></span></li>
+     <li><i>3</i><span><b>Envie pelo WhatsApp</b><small>A equipe responde no mesmo canal.</small></span></li>
+    </ul>
+    <div class="side-ct">Prefere ligar?<a href="tel:+558336030176">(83) 3603-0176</a></div>
+    <svg class="mkbig" aria-hidden="true"><use href="#mk"/></svg>
+   </aside>
+   <form class="orc-form" id="orcForm" novalidate>
+    <div class="prog" aria-hidden="true"><span id="prog"></span></div>
+    <fieldset id="gSvc">
+     <legend class="f-step">Qual serviço você precisa?</legend>
+     <div class="opts" id="svcOpts"></div>
+     <p class="err">Escolha pelo menos um serviço.</p>
+    </fieldset>
+    <fieldset>
+     <legend class="f-step">Qual a urgência?</legend>
+     <div class="seg">
+      <div class="opt"><input type="radio" name="urg" id="u1" value="Urgente: máquina parada"><label for="u1"><i style="background:#e5484d"></i>Urgente: máquina parada</label></div>
+      <div class="opt"><input type="radio" name="urg" id="u2" value="Nesta semana" checked><label for="u2"><i style="background:#f7c315"></i>Nesta semana</label></div>
+      <div class="opt"><input type="radio" name="urg" id="u3" value="Planejamento"><label for="u3"><i style="background:#1ea85a"></i>Planejamento</label></div>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend class="f-step">Seus dados</legend>
+     <div class="flds">
+      <div class="fl"><input id="fNome" name="nome" placeholder=" " autocomplete="name" required><label for="fNome">Seu nome *</label><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><p class="err">Informe seu nome.</p></div>
+      <div class="fl"><input id="fTel" name="tel" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required><label for="fTel">WhatsApp com DDD *</label><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><p class="err">Informe um número com DDD.</p></div>
+      <div class="fl"><input id="fEmp" name="empresa" placeholder=" " autocomplete="organization"><label for="fEmp">Empresa (opcional)</label><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <div class="fl"><input id="fCid" name="cidade" placeholder=" " autocomplete="address-level2"><label for="fCid">Cidade (opcional)</label><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <div class="fl full"><textarea id="fMsg" name="msg" placeholder=" " maxlength="600"></textarea><label for="fMsg">Descreva o problema ou o equipamento (marca, modelo, sintoma)</label><span class="count" id="cnt">0/600</span></div>
+     </div>
+    </fieldset>
+    <div class="f-foot">
+     <p>Ao enviar, o WhatsApp abre com a mensagem pronta. É só tocar em enviar.</p>
+     <button class="btn" data-ic="wa" type="submit">Enviar pelo WhatsApp</button>
+    </div>
+    <div class="sent" id="sent" role="status" aria-live="polite">
+     <svg class="chk" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="c1" cx="50" cy="50" r="45" stroke="#0b5cb5" stroke-width="6"/><path class="c2" d="m30 52 14 14 27-30" stroke="#f7c315" stroke-width="8"/></svg>
+     <h3>Mensagem pronta no WhatsApp!</h3>
+     <p>Se o WhatsApp não abriu, use o botão abaixo ou ligue para (83) 3603-0176.</p>
+     <div class="row"><a class="btn btn-sm" data-ic="wa" id="waAgain" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="linkbtn" type="button" id="newReq">Fazer outra solicitação</button></div>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band loc" id="contato">
+ <div class="wrap loc-head">
+  <div><span class="kick rv" style="color:var(--y)">Localização</span><h2 class="rv">Bem no coração do <span class="tg">Costa e Silva</span> em João Pessoa.</h2></div>
+  <p class="lead rv">Venha até a nossa sede ou chame a equipe para uma visita técnica na sua empresa. Trace a rota pelo Google Maps ou pelo Waze em um toque.</p>
+ </div>
+ <div class="stage" id="stage">
+  <div class="map-area" id="maparea">
+   <svg class="fallback" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="blk" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" fill="#062a55"/><rect x="6" y="6" width="58" height="58" rx="3" fill="#08305f"/></pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#0b5cb5" stop-opacity=".45"/><stop offset="1" stop-color="#0b5cb5" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1400" height="700" fill="url(#blk)"/>
+    <g fill="none" stroke-linecap="round"><path d="M-40 520 C300 470 520 560 820 470 S1200 380 1460 420" stroke="#0d4380" stroke-width="30"/><path d="M-40 520 C300 470 520 560 820 470 S1200 380 1460 420" stroke="#1a5fa8" stroke-width="2" stroke-dasharray="18 14"/>
+    <path d="M760 -30 C820 160 800 300 900 420 S980 640 1000 740" stroke="#0b3d75" stroke-width="20"/>
+    <path d="M300 -30 C340 200 280 420 360 740" stroke="#0a3668" stroke-width="14"/>
+    <path d="M-40 200 C400 230 900 150 1460 210" stroke="#0a3668" stroke-width="12"/></g>
+    <path d="M1100 80h220v150h-220z" fill="#0d2a3a" opacity=".8"/>
+    <circle cx="868" cy="336" r="220" fill="url(#glow)"/>
+   </svg>
+   <div class="pin"><i class="ring"></i><i class="ring"></i><svg viewBox="0 0 54 66"><path d="M27 66S2 41 2 25a25 25 0 0 1 50 0c0 16-25 41-25 41z" fill="#f7c315"/><path d="M29.5 12 19 27h7l-2 12 11-16h-7z" fill="#0b0f1f"/></svg><span class="lab">Eletrocelo</span></div>
+  </div>
+  <div class="panel">
+   <div class="ph-top"><h3>Eletrocelo Serviços Elétricos</h3><span class="open" id="open"><i></i><span id="openTxt">Atendimento até as 17h</span></span></div>
+   <div class="rows">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><p><b>Endereço</b><span>R. Industrial Luís Carlos Crispim Pimentel, 29<br>Costa e Silva, João Pessoa, PB · 58081-300</span></p></div>
+    <a href="tel:+558336030176"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><p><b>Telefone</b><span>(83) 3603-0176</span></p></a>
+    <a href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 20.5l1.4-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.6c-.3 2.9 3.1 6.4 6.2 6.2l1-1.3-1.9-1-1 .8a4.3 4.3 0 0 1-2.1-2.1l.8-1-1-1.9z"/></svg><p><b>WhatsApp</b><span>(83) 98848-1540</span></p></a>
+   </div>
+   <div class="acts">
+    <a class="btn btn-sm" data-ic="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.+Industrial+Lu%C3%ADs+Carlos+Crispim+Pimentel%2C+29+-+Costa+e+Silva%2C+Jo%C3%A3o+Pessoa+-+PB%2C+58081-300" target="_blank" rel="noopener">Google Maps</a>
+    <a class="btn btn-sm btn-o" href="https://waze.com/ul?q=R.%20Industrial%20Lu%C3%ADs%20Carlos%20Crispim%20Pimentel%2C%2029%20Jo%C3%A3o%20Pessoa&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+    <button class="copy" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar endereço</span></button>
+   </div>
+  </div>
+ </div>
+ <div class="loc-bar">
+  <a href="tel:+558336030176"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><p><b>Ligue</b><span>(83) 3603-0176</span></p></a>
+  <a href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 20.5l1.4-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.6c-.3 2.9 3.1 6.4 6.2 6.2l1-1.3-1.9-1-1 .8a4.3 4.3 0 0 1-2.1-2.1l.8-1-1-1.9z"/></svg><p><b>WhatsApp</b><span>(83) 98848-1540</span></p></a>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p><b>Horário</b><span>Atendimento até as 17h</span></p></div>
+  <a href="https://www.instagram.com/eletrocelo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><p><b>Instagram</b><span>@eletrocelo</span></p></a>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mk"/></svg><span>ELETRO<b>CELO</b></span></a>
+  <span>© <span id="yr">2026</span> Eletrocelo Serviços Elétricos · João Pessoa, PB</span>
+  <a class="credit" href="https://bio.site/Eletrocelo" target="_blank" rel="noopener">bio.site/Eletrocelo</a>
+  <span class="credit">Fotos ilustrativas: Unsplash</span>
+ </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5583988481540?text=Ol%C3%A1%2C%20Eletrocelo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar com a Eletrocelo no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.4-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.6c-.3 2.9 3.1 6.4 6.2 6.2l1-1.3-1.9-1-1 .8a4.3 4.3 0 0 1-2.1-2.1l.8-1-1-1.9z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const IMG=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+const ICON={
+ shield:'<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+ pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8z"/>',
+ toggle:'<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/>',
+ gauge:'<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ wa:'<path d="M3.5 20.5l1.4-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.6c-.3 2.9 3.1 6.4 6.2 6.2l1-1.3-1.9-1-1 .8a4.3 4.3 0 0 1-2.1-2.1l.8-1-1-1.9z"/>',
+ solda:'<path d="M3 21l7-7"/><path d="M10 14l3-3 4 4-3 3z"/><path d="M16 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="9.5" y="9.5" width="5" height="5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+ doc:'<path d="M6 2h9l4 4v16H6z"/><path d="M9 12l2 2 4-4M9 18h6"/>'
+};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const services=[
+ {t:'Manutenção preventiva',l:'Mais solicitado',d:'Inspeções e rotinas programadas que evitam paradas inesperadas e prolongam a vida útil de máquinas e equipamentos.',i:'shield',img:'photo-1758101755915-462eddc23f57',c:['Painéis','Motores','Quadros elétricos'],big:1},
+ {t:'SoftStarter, inversores e drivers',l:'Acionamentos',d:'Partidas eletrônicas com SoftStarter, inversores de frequência e drivers de posicionamento para controle preciso e economia de energia.',i:'gauge',img:'photo-1780034766312-73825064806c',c:['SoftStarter','Inversor de frequência','Driver'],big:1},
+ {t:'Manutenção preditiva',l:'Indústria',d:'Medições e análises que identificam falhas antes que aconteçam, para você planejar a intervenção no melhor momento.',i:'pulse',img:'photo-1649038780045-235e4b6e40b4',c:['Medição','Análise']},
+ {t:'Manutenção corretiva',l:'Indústria',d:'Diagnóstico rápido e reparo de falhas em equipamentos industriais para a produção voltar a operar com segurança.',i:'wrench',img:'photo-1660330589693-99889d60181e',c:['Diagnóstico','Reparo']},
+ {t:'Chaves de partida',l:'Montagem',d:'Montagem e instalação de chaves de partida eletromecânicas: direta, estrela-triângulo e compensadora.',i:'toggle',img:'photo-1607631697491-61972eecf928',c:['Eletromecânicas','Instalação']},
+ {t:'Conserto de máquinas de solda',l:'Soldagem',d:'Diagnóstico e conserto de máquinas de solda, com testes de funcionamento antes da entrega.',i:'solda',img:'photo-1504328345606-18bbc8c9d7d1',c:['Máquinas de solda','Testes']},
+ {t:'Reparos em eletrônicos industriais',l:'Assistência técnica',d:'Reparo de placas, fontes, inversores e módulos eletrônicos industriais para evitar a troca do equipamento inteiro.',i:'chip',img:'photo-1581092918056-0c4c3acd3789',c:['Placas','Inversores','Fontes']},
+ {t:'Peças e componentes sob consulta',l:'Peças',d:'Encontramos a peça ou o componente certo para a sua máquina, com entrega combinada com a equipe.',i:'gear',img:'photo-1746016805172-86dc8aaf6484',c:['Sob consulta','Entregas']},
+ {t:'Projetos elétricos e fotovoltaicos',l:'Energia solar',d:'Projeto, instalação e manutenção de sistemas elétricos e de energia solar fotovoltaica para empresas.',i:'sun',img:'photo-1668097613572-40b7c11c8727',c:['Projeto','Instalação','Solar'],wide:1}
+];
+const steps=[
+ {t:'Diagnóstico',i:'pulse',d:'Visita técnica, levantamento do equipamento e entendimento da necessidade.',img:'photo-1635335874521-7987db781153'},
+ {t:'Plano e orçamento',i:'shield',d:'Proposta clara com escopo, prazos e materiais para a intervenção.',img:'photo-1576446470246-499c738d1c8e'},
+ {t:'Execução',i:'wrench',d:'Montagem, instalação ou reparo feitos por equipe técnica, com segurança.',img:'photo-1692719094491-2746e82a8595'},
+ {t:'Testes e entrega',i:'sun',d:'Testes de funcionamento e acompanhamento para garantir energia estável.',img:'photo-1613665813446-82a78c468a1d'}
+];
+const products=['Contatores e relés','Disjuntores','Cabos e condutores','Inversores de frequência','SoftStarters','Quadros e painéis','Botoeiras e sinalizadores','Peças e componentes sob consulta'];
+const reviews=[
+ {n:'Jancelly Monteiro',q:'Empresa que atende a necessidade do cliente da melhor forma.'},
+ {n:'Diego Santos',q:'Ótimo atendimento e serviço!'},
+ {n:'Douglas Ryann',q:'Excelente mão de obra, ótimo atendimento.'}
+];
+
+document.getElementById('svc').innerHTML=services.map(s=>`<a class="sv rv${s.big?' big':''}" href="https://wa.me/5583988481540?text=${encodeURIComponent('Olá, Eletrocelo! Gostaria de um orçamento de '+s.t.toLowerCase()+'.')}" target="_blank" rel="noopener" ${s.wide?'style="grid-column:span 12;min-height:360px"':''} aria-label="${esc(s.t)}: solicitar orçamento"><div class="ph"><span class="ph-ic">${svg(ICON[s.i])}</span><img data-img="${s.img}" data-w="${s.big||s.wide?1400:800}" alt=""></div><div class="shd"></div><span class="edge"></span><div class="top"><span class="ico">${svg(ICON[s.i])}</span><span class="lbl">${esc(s.l)}</span></div><div class="body"><h3>${esc(s.t)}</h3><div class="more"><div><p>${esc(s.d)}</p><div class="chips">${s.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div></div><div class="foot"><span>Solicitar orçamento</span><span class="arr">${svg(ICON.arrow)}</span></div></div></a>`).join('');
+document.getElementById('hz').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<article class="step"><div class="ph"><span class="ph-ic" style="place-items:start center;padding-top:22%">${svg(ICON[s.i])}</span><img data-img="${s.img}" data-w="800" alt="${esc(s.t)}"></div><div class="txt"><div class="n">0${i+1}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></article>`).join(''));
+document.getElementById('plist').innerHTML=products.map(p=>`<div class="rv"><i></i>${esc(p)}</div>`).join('');
+document.getElementById('revs').innerHTML=reviews.map(r=>`<figure class="rev rv"><span class="stars">★★★★★</span><q>${esc(r.q)}</q><figcaption class="who"><span class="av">${esc(r.n[0])}</span><span>${esc(r.n)}<small>Avaliação no Google</small></span></figcaption></figure>`).join('');
+const mq=['Manutenção industrial','Conserto de máquinas de solda','Inversores de frequência','Eletrônicos industriais','Energia solar','Chaves de partida','Peças sob consulta'];
+document.getElementById('marq').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=svg(ICON[e.dataset.i])});
+
+// Botões de comando: texto + bloco de seta animado
+document.querySelectorAll('.btn').forEach(b=>{const ic=b.dataset.ic?svg(ICON[b.dataset.ic]):'';b.innerHTML=`<span class="t">${ic}${b.innerHTML}</span><span class="a" aria-hidden="true">${svg(ICON.arrow)}${svg(ICON.arrow)}</span>`});
+
+// Fotos reais: se não carregarem, fica o fundo desenhado
+document.querySelectorAll('img[data-img]').forEach(im=>{im.loading='lazy';im.decoding='async';im.onerror=()=>im.remove();im.src=IMG(im.dataset.img,im.dataset.w||800)});
+
+// Mapa do Google em tema escuro (só fora de visualizadores que bloqueiam iframes)
+const embedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if(!embedded){const f=document.createElement('iframe');f.title='Mapa da Eletrocelo';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://www.google.com/maps?q='+encodeURIComponent('Eletrocelo, R. Industrial Luís Carlos Crispim Pimentel, 29 - Costa e Silva, João Pessoa - PB, 58081-300')+'&z=15&output=embed';f.onload=()=>document.getElementById('stage').classList.add('live');document.getElementById('maparea').prepend(f)}
+
+// Status de atendimento (horário de João Pessoa; só sabemos que fecha às 17h)
+const hr=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Fortaleza'})).getHours();
+if(hr<17&&hr>=7){document.getElementById('open').classList.add('on');document.getElementById('openTxt').textContent='Aberto agora · fecha às 17h'}
+
+// Copiar endereço
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{const t='R. Industrial Luís Carlos Crispim Pimentel, 29 - Costa e Silva, João Pessoa - PB, 58081-300';const s=cp.querySelector('span');try{await navigator.clipboard.writeText(t);s.textContent='Endereço copiado';cp.classList.add('ok')}catch(e){s.textContent='Não foi possível copiar'}setTimeout(()=>{s.textContent='Copiar endereço';cp.classList.remove('ok')},2500)});
+
+// ===== Formulário de orçamento -> WhatsApp =====
+{
+ const WA_NUM='5583988481540';
+ const opts=[['Manutenção industrial','shield'],['SoftStarter e inversores','gauge'],['Chaves de partida','toggle'],['Máquina de solda','solda'],['Eletrônicos industriais','chip'],['Peças e componentes','box'],['Projeto elétrico ou solar','sun'],['Outro serviço','doc']];
+ document.getElementById('svcOpts').innerHTML=opts.map((o,i)=>`<div class="opt"><input type="checkbox" name="svc" id="s${i}" value="${o[0]}"><label for="s${i}">${svg(ICON[o[1]])}${o[0]}</label></div>`).join('');
+ const f=document.getElementById('orcForm'),bar=document.getElementById('prog'),msg=document.getElementById('fMsg'),cnt=document.getElementById('cnt'),tel=document.getElementById('fTel'),sent=document.getElementById('sent');
+ const nome=document.getElementById('fNome');
+ tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'').slice(0,11);tel.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+ const okTel=()=>tel.value.replace(/\D/g,'').length>=10;
+ const svcs=()=>[...f.querySelectorAll('input[name=svc]:checked')].map(i=>i.value);
+ const update=()=>{
+  cnt.textContent=msg.value.length+'/600';
+  f.querySelectorAll('.fl').forEach(w=>{const el=w.querySelector('input,textarea');const v=el.value.trim();w.classList.toggle('valid',el===tel?okTel():v.length>1);if(w.classList.contains('bad')&&(el===tel?okTel():v.length>1))w.classList.remove('bad')});
+  if(svcs().length)document.getElementById('gSvc').classList.remove('grp-bad');
+  const steps=[svcs().length>0,nome.value.trim().length>1,okTel(),msg.value.trim().length>5];
+  bar.style.width=(steps.filter(Boolean).length/steps.length*100)+'%';
+  try{localStorage.setItem('eletrocelo-orc',JSON.stringify({n:nome.value,t:tel.value,e:f.empresa.value,c:f.cidade.value,m:msg.value,s:svcs(),u:f.urg.value}))}catch(e){}
+ };
+ try{const d=JSON.parse(localStorage.getItem('eletrocelo-orc')||'null');if(d){nome.value=d.n||'';tel.value=d.t||'';f.empresa.value=d.e||'';f.cidade.value=d.c||'';msg.value=d.m||'';(d.s||[]).forEach(v=>{const i=[...f.querySelectorAll('input[name=svc]')].find(x=>x.value===v);if(i)i.checked=true});const u=[...f.querySelectorAll('input[name=urg]')].find(x=>x.value===d.u);if(u)u.checked=true}}catch(e){}
+ f.addEventListener('input',update);f.addEventListener('change',update);update();
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  let bad=null;
+  if(!svcs().length){document.getElementById('gSvc').classList.add('grp-bad');bad=bad||f.querySelector('input[name=svc]')}
+  if(nome.value.trim().length<2){nome.closest('.fl').classList.add('bad');bad=bad||nome}
+  if(!okTel()){tel.closest('.fl').classList.add('bad');bad=bad||tel}
+  if(bad){bad.focus();if(window.gsap&&!reduced)gsap.fromTo(f,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}
+  const lines=['*Solicitação de orçamento pelo site*','','*Serviço:* '+svcs().join(', '),'*Urgência:* '+f.urg.value,'*Nome:* '+nome.value.trim(),'*WhatsApp:* '+tel.value];
+  if(f.empresa.value.trim())lines.push('*Empresa:* '+f.empresa.value.trim());
+  if(f.cidade.value.trim())lines.push('*Cidade:* '+f.cidade.value.trim());
+  if(msg.value.trim())lines.push('','*Detalhes:* '+msg.value.trim());
+  const url='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('waAgain').href=url;
+  try{window.open(url,'_blank','noopener')}catch(err){}
+  sent.classList.add('on');
+  try{localStorage.removeItem('eletrocelo-orc')}catch(err){}
+ });
+ document.getElementById('newReq').addEventListener('click',()=>{f.reset();sent.classList.remove('on');f.querySelectorAll('.fl').forEach(w=>w.classList.remove('valid','bad'));update();nome.focus()});
+}
+
+// Navegação
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== 3D: motor elétrico (estator, bobinas, rotor, anéis de campo e faíscas) =====
+const cv=document.getElementById('core');
+if(window.THREE&&cv){
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){R=null}
+ if(R){
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.set(0,0,9);
+ const G=new THREE.Group();S.add(G);
+ S.add(new THREE.AmbientLight(0x7fb0e8,.6));
+ const L1=new THREE.PointLight(0xf7c315,2.2,30);L1.position.set(4,3,5);S.add(L1);
+ const L2=new THREE.PointLight(0x3d8fe6,2.5,30);L2.position.set(-5,-2,4);S.add(L2);
+ const metal=new THREE.MeshStandardMaterial({color:0x9fb0d8,metalness:.85,roughness:.28});
+ const copper=new THREE.MeshStandardMaterial({color:0xd98a3a,metalness:.9,roughness:.3,emissive:0x3a1a00});
+ G.add(new THREE.Mesh(new THREE.TorusGeometry(2.1,.22,24,120),metal));
+ const coils=new THREE.Group();G.add(coils);
+ for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const m=new THREE.Mesh(new THREE.TorusGeometry(.26,.09,12,32),copper);m.position.set(Math.cos(a)*1.72,Math.sin(a)*1.72,0);m.rotation.z=a;m.rotation.y=Math.PI/2;coils.add(m)}
+ const rotor=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,1.6,48),new THREE.MeshStandardMaterial({color:0x0b4a8f,metalness:.8,roughness:.35}));rotor.rotation.x=Math.PI/2;G.add(rotor);
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const b=new THREE.Mesh(new THREE.BoxGeometry(.07,1.62,.12),new THREE.MeshStandardMaterial({color:0xf7c315,emissive:0x8a6a00,metalness:.6,roughness:.3}));b.position.set(Math.cos(a)*.9,0,Math.sin(a)*.9);b.rotation.y=-a;rotor.add(b)}
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,4.2,24),metal);shaft.rotation.x=Math.PI/2;G.add(shaft);
+ const rings=[];
+ for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(2.8+i*.55,.012,8,180),new THREE.MeshBasicMaterial({color:i==1?0xf7c315:0x8cc0f5,transparent:true,opacity:.55-i*.12}));r.rotation.x=Math.PI/2+(i-1)*.5;r.rotation.y=i*.6;G.add(r);rings.push(r)}
+ const N=1100,pos=new Float32Array(N*3),seed=[];
+ for(let i=0;i<N;i++)seed.push({r:2.4+Math.random()*3.6,a:Math.random()*Math.PI*2,s:.2+Math.random()*.8,t:(Math.random()-.5)*1.4,y:(Math.random()-.5)*.6});
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ G.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffe066,size:.04,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false})));
+ const arcMat=new THREE.LineBasicMaterial({color:0xfff2a8,transparent:true,opacity:0});
+ const arcGeo=new THREE.BufferGeometry();const arcPos=new Float32Array(14*3);arcGeo.setAttribute('position',new THREE.BufferAttribute(arcPos,3));
+ G.add(new THREE.Line(arcGeo,arcMat));
+ const zap=()=>{const a=Math.random()*Math.PI*2,b=a+(.4+Math.random()*.8);for(let i=0;i<14;i++){const k=i/13,ang=a+(b-a)*k,r=2.1+Math.sin(k*Math.PI)*(.6+Math.random()*.4)+(Math.random()-.5)*.25;arcPos[i*3]=Math.cos(ang)*r;arcPos[i*3+1]=Math.sin(ang)*r;arcPos[i*3+2]=(Math.random()-.5)*.4}arcGeo.attributes.position.needsUpdate=true;arcMat.opacity=1};
+ let mx=0,my=0,sp=1,baseX=.38;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ // motor centralizado, inclinado como um palco abaixo do título
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const wide=w>900;const asp=w/h;G.position.set(0,wide?-5.3:-4.6,0);G.scale.setScalar(wide?Math.min(1.25,.78*asp):1);cv.style.opacity=wide?1:.6};
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ G.rotation.set(baseX,0,0);
+ if(window.gsap&&!reduced){gsap.from(G.scale,{x:.01,y:.01,z:.01,duration:2.2,ease:'expo.out',delay:.3});gsap.from(G.rotation,{z:-3,duration:2.6,ease:'expo.out',delay:.3})}
+ let t0=performance.now(),vis=true;
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(cv);
+ const loop=now=>{requestAnimationFrame(loop);if(!vis)return;const dt=Math.min((now-t0)/1000,.05);t0=now;const k=reduced?.15:1;
+  rotor.rotation.y+=dt*2.4*k*sp;coils.rotation.z+=dt*.15*k;G.rotation.z+=dt*.08*k;
+  rings.forEach((r,i)=>{r.rotation.z+=dt*(.3+i*.2)*k*(i%2?-1:1)});
+  for(let i=0;i<N;i++){const p=seed[i];p.a+=dt*p.s*k*sp;pos[i*3]=Math.cos(p.a)*p.r;pos[i*3+1]=Math.sin(p.a)*p.r*Math.cos(p.t)+p.y;pos[i*3+2]=Math.sin(p.a)*p.r*Math.sin(p.t)}
+  pg.attributes.position.needsUpdate=true;
+  if(!reduced&&Math.random()<.025)zap();arcMat.opacity*=.86;
+  G.rotation.x+=((baseX+my*.3)-G.rotation.x)*.05;G.rotation.y+=((mx*.5)-G.rotation.y)*.05;
+  L1.intensity=2+Math.sin(now*.003)*.4+arcMat.opacity*2;
+  R.render(S,C)};
+ requestAnimationFrame(loop);
+ if(window.ScrollTrigger)ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>{sp=1+s.progress*4;baseX=.38+s.progress*.7}});
+ }
+}
+
+// ===== Motion =====
+if(window.gsap&&!reduced){
+ gsap.registerPlugin(ScrollTrigger);
+ const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+ tl.from('.nav',{y:-80,opacity:0,duration:1})
+   .from('.hero h1 .ln>span',{yPercent:110,duration:1.2,stagger:.12},'-=.6')
+   .from('.hero .hi',{y:30,opacity:0,duration:1,stagger:.12},'-=.9')
+   .from('.dock>*',{y:20,opacity:0,duration:.8,stagger:.08},'-=.7');
+ gsap.utils.toArray('.rv').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+ gsap.utils.toArray('.ph img').forEach(im=>{gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:im.closest('.ph'),scrub:true}})});
+ const mm=gsap.matchMedia();
+ mm.add('(min-width: 760px)',()=>{const tr=document.getElementById('hz');const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#processo',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}})});
+ // botões magnéticos
+ document.querySelectorAll('.cta .btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.15,y:(e.clientY-r.top-r.height/2)*.25,duration:.4})});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
+ // inclinação 3D dos cards
+ document.querySelectorAll('.sv').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotateY:x*5,rotateX:-y*5,transformPerspective:1100,duration:.4})});c.addEventListener('pointerleave',()=>gsap.to(c,{rotateY:0,rotateX:0,duration:.6}))});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}else{document.documentElement.classList.add('reduced')}
+}
+</script>
+</body>
+</html>
